@@ -3,14 +3,9 @@ import { config, fields, collection } from '@keystatic/core';
 export default config({
   // Storage mode: Keystatic Cloud handles sign-in, so editors do not need a
   // GitHub account and there is no custom GitHub App to set up.
-  //
-  // ⚠️ TODO — BEFORE THE ADMIN UI WILL WORK:
-  // Create a project at https://keystatic.com/cloud, then replace the
-  // placeholder below with your real slug, e.g. 'my-team/astro-keystatic-blog'.
-  // The slug is shown as a ready-to-paste snippet on the project's settings
-  // page in Keystatic Cloud. Until then the blog itself still builds and
-  // lists posts from the files in src/content/posts — only sign-in to
-  // /keystatic is blocked.
+  // Connected to the Keystatic Cloud project 'kumbuild/astro-keystatic-blog'
+  // (team Kumbuild, created 2026-11-27). The project key below is shown as a
+  // ready-to-paste snippet on the project's settings page in Keystatic Cloud.
   //
   // Local tip: to try the admin UI without Cloud, temporarily change
   // `kind: 'cloud'` to `kind: 'local'` and remove the `cloud` block.
@@ -19,7 +14,7 @@ export default config({
     kind: 'cloud',
   },
   cloud: {
-    project: 'YOUR_KEYSTATIC_CLOUD_PROJECT',
+    project: 'kumbuild/astro-keystatic-blog',
   },
   collections: {
     posts: collection({
