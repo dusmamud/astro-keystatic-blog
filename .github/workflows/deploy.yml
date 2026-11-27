@@ -1,0 +1,36 @@
+# Deploy to Cloudflare Pages
+# Runs on every push to main: installs dependencies, builds the Astro site,
+# then deploys the `dist/` output to Cloudflare Pages.
+#
+# REQUIRED GITHUB SECRETS — NOT SET YET (the workflow will fail until they exist):
+#   CLOUDFLARE_API_TOKEN  — Cloudflare API token (Pages: Edit + Account Settings: Read)
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare account ID
+# Add them in the repo: Settings → Secrets and variables → Actions → New repository secret.
+# The Cloudflare Pages project itself is created automatically on the first
+# successful deploy (project name: astro-keystatic-blog).
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: astro-keystatic-blog
+          directory: dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

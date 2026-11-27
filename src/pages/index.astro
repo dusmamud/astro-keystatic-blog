@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Layout
+  title="Astro + Keystatic Blog"
+  description="A simple demo blog built with Astro + Keystatic (Cloud mode)."
+>
+  <h1>Demo Blog</h1>
+  <p>
+    A simple blog built with <strong>Astro</strong> + <strong>Keystatic</strong>.
+    Posts are written in the Keystatic admin (<a href="/keystatic">/keystatic</a>)
+    and stored as files in the GitHub repo — every save becomes a commit, and
+    Cloudflare Pages rebuilds the site.
+  </p>
+
+  {
+    posts.length === 0 ? (
+      <p>No posts yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <h2>{post.data.title}</h2>
+              <time>{fmt(post.data.pubDate)}</time>
+              {post.data.description && <p>{post.data.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Layout>
