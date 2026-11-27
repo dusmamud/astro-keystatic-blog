@@ -30,9 +30,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Create Pages project if missing
+        # wrangler pages deploy does NOT auto-create the project (unlike the
+        # old pages-action), so create it first. Fails harmlessly once the
+        # project already exists — the deploy step below still runs.
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create astro-keystatic-blog --production-branch main
+        continue-on-error: true
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name astro-keystatic-blog
+          command: pages deploy dist --project-name astro-keystatic-blog --commit-dirty=true
